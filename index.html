@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regras Oficiais do Hospital - ImersiON Roleplay</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores (Minimalista e Escura) */
+        :root {
+            --bg-deep-dark: #121212;      
+            --bg-dark-card: #1e1e1e;      
+            /* Cor primária de volta para o azul original */
+            --text-blue: #00aaff;         
+            --text-light-grey: #e0e0e0;   
+            --text-dark-grey: #aaaaaa;    
+            --border-color-dark: #333333; 
+            --hover-bg: #2a2a2a;          
+            --alert-red: #dc3545;         
+        }
+
+        /* Reset Básico e Estilos Globais */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep-dark);
+            color: var(--text-light-grey);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Estrutura Principal do Layout */
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            flex: 1; /* Permite que o wrapper principal ocupe o espaço restante */
+        }
+
+        /* --- Sidebar de Navegação (Esquerda) --- */
+        .sidebar {
+            width: 300px;
+            background-color: var(--bg-deep-dark);
+            border-right: 1px solid var(--border-color-dark);
+            padding: 20px 0;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-blue);
+            text-align: center;
+            border-bottom: 1px solid var(--border-color-dark);
+            margin-bottom: 20px;
+        }
+        .sidebar-header span {
+            color: var(--text-light-grey);
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar .category-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            color: var(--text-light-grey);
+            transition: background-color 0.2s, color 0.2s;
+            border-radius: 0;
+        }
+
+        .sidebar .category-header:hover {
+            background-color: var(--hover-bg);
+            color: var(--text-blue);
+        }
+
+        .sidebar .category-header.active {
+            background-color: var(--hover-bg);
+            color: var(--text-blue);
+            border-left: 3px solid var(--text-blue);
+        }
+        
+        .sidebar .category-header .arrow {
+            margin-left: auto;
+            transition: transform 0.2s ease-in-out;
+            font-size: 0.8em;
+        }
+        .sidebar .category-header.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Subcategorias Ocultáveis */
+        .sidebar .category-content {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+            background-color: #222222; /* Fundo um pouco diferente para subcats */
+        }
+
+        .sidebar .subcategory-header {
+            display: block;
+            padding: 10px 20px 10px 50px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: var(--text-dark-grey);
+            transition: background-color 0.2s, color 0.2s;
+            border-left: 3px solid transparent; 
+        }
+
+        .sidebar .subcategory-header:hover {
+            background-color: var(--hover-bg);
+            color: var(--text-light-grey);
+        }
+
+        .sidebar .subcategory-header.active {
+            background-color: var(--hover-bg);
+            color: var(--text-blue);
+            border-left-color: var(--text-blue);
+        }
+
+        /* --- Área de Conteúdo Principal (Direita) --- */
+        .content-area {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: var(--bg-deep-dark); /* Mantém o mesmo fundo do body */
+        }
+
+        /* Estilos da Página Inicial */
+        .home-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: var(--bg-dark-card);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+        .home-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            color: var(--text-blue);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .home-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-dark-grey);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        /* Restaurando strong/negrito para os destaques */
+        .home-content strong, .rule-display strong, .corrupcao-box strong {
+            color: var(--text-light-grey);
+            font-weight: 600;
+        }
+        /* Estilos específicos para o negrito dos itens de regra */
+        .rule-display p strong:first-child {
+            font-weight: 700;
+            color: var(--text-light-grey);
+        }
+
+        /* Estilos para o conteúdo das regras carregado dinamicamente */
+        .rule-display {
+            padding: 25px 35px;
+            background-color: var(--bg-dark-card);
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .rule-display h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2em;
+            color: var(--text-blue);
+            border-bottom: 1px solid var(--border-color-dark);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        .rule-display p {
+            font-size: 1em;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: var(--text-dark-grey);
+        }
+        .rule-display ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+        .rule-display li {
+            position: relative;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            color: var(--text-dark-grey);
+        }
+        .rule-display li::before {
+            content: '•';
+            color: var(--text-blue); /* Bolinhas azuis */
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+
+        /* Estilo da Regra Especial de Alerta (Reaproveitado como 'Box') */
+        .medical-alert-box {
+            margin-top: 20px;
+            padding: 18px;
+            border: 1px solid var(--text-blue);
+            background-color: rgba(0, 170, 255, 0.08); /* Fundo sutilmente azul */
+            border-radius: 6px;
+            color: var(--text-dark-grey);
+        }
+
+        /* Estilos para as tags de jurisdição IC/OOC */
+        .jurisdiction {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            margin-left: 8px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .jurisdiction.ic {
+            background-color: #0056b3; /* IC mais escuro para combinar com o azul */
+            color: white;
+            border: 1px solid #0056b3;
+        }
+        .jurisdiction.ooc {
+            background-color: var(--alert-red);
+            color: white;
+            border: 1px solid var(--alert-red);
+        }
+
+        /* --- Estilo do Rodapé (Footer) --- */
+        .footer {
+            background-color: var(--bg-deep-dark);
+            color: var(--text-dark-grey);
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85em;
+            border-top: 1px solid var(--border-color-dark);
+            flex-shrink: 0; /* Impede que o rodapé encolha */
+        }
+        .footer strong {
+            color: var(--text-light-grey);
+            font-weight: 600;
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    
+    <div class="sidebar">
+        <div class="sidebar-header">ImersiON <span>ROLEPLAY</span></div>
+        <ul class="rule-list">
+            
+            <li class="category-item">
+                <div class="category-header" data-category="geral-hospital">
+                    FUNCIONAMENTO GERAL
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="funcionamento-geral">Geral e Prioridades</div></li>
+                </ul>
+            </li>
+
+            <li class="category-item">
+                <div class="category-header" data-category="funcionarios-medicos">
+                    REGRAS PARA FUNCIONÁRIOS
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="regras-funcionarios">Postura e Uniforme</div></li>
+                    <li><div class="subcategory-header" data-subcategory="atendimento-medico">RP de Atendimento e Exames</div></li>
+                    <li><div class="subcategory-header" data-subcategory="rp-medico">Regras de RP Médico (Traumas/Cirurgias)</div></li>
+                </ul>
+            </li>
+
+            <li class="category-item">
+                <div class="category-header" data-category="emergencia-resgate">
+                    REGRAS DE EMERGÊNCIA
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="emergencia-resgate-equipes">SAMU, Polícia e Zona de Risco</div></li>
+                </ul>
+            </li>
+            
+            <li class="category-item">
+                <div class="category-header" data-category="pacientes-visitantes">
+                    CONDUTA DE PACIENTES
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="conduta-pacientes">Conduta e Proibições</div></li>
+                    <li><div class="subcategory-header" data-subcategory="visitas-acompanhantes">Visitas e Áreas Restritas</div></li>
+                </ul>
+            </li>
+            
+            <li class="category-item">
+                <div class="category-header" data-category="interacao-forcas-ordem">
+                    POLÍCIA E CRIMINOSOS
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="regras-policia">Interação com a Polícia</div></li>
+                    <li><div class="subcategory-header" data-subcategory="regras-criminosos">Interação com Criminosos</div></li>
+                </ul>
+            </li>
+
+            <li class="category-item">
+                <div class="category-header" data-category="proibicoes-punicoes">
+                    PROIBIÇÕES E PUNIÇÕES
+                    <span class="arrow">▶</span>
+                </div>
+                <ul class="category-content">
+                    <li><div class="subcategory-header" data-subcategory="proibicoes-gerais">Proibições no Hospital</div></li>
+                    <li><div class="subcategory-header" data-subcategory="funcionarios-nao-podem">Restrições aos Funcionários</div></li>
+                    <li><div class="subcategory-header" data-subcategory="punicões-finais">Medidas Disciplinares</div></li>
+                </ul>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="content-area" id="contentArea">
+        <div class="home-content">
+            <h2>Bem-vindo ao Regulamento Oficial do Hospital ImersiON Roleplay</h2>
+            <p>Este documento estabelece as <strong>normas de conduta, ética e procedimentos</strong> que regem a atuação de toda a equipe médica, pacientes e visitantes dentro da área hospitalar da cidade.</p>
+            <p>Nossa missão é garantir o <strong>realismo, a organização e a imersão médica</strong> no Roleplay, priorizando a vida e o profissionalismo.</p>
+            <p>O hospital é uma <strong>área neutra e essencial</strong> para o Roleplay da cidade e deve ser respeitado por todos os cidadãos e facções.</p>
+            <p style="margin-top: 30px; font-style: italic; color: var(--text-dark-grey);">A leitura e compreensão deste regulamento são <strong>obrigatórias</strong> para todos que interagem com o Hospital, seja como funcionário, paciente ou força de segurança.</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    Autor <strong>Nox</strong>, todos direitos reservados - 2025.
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const categories = document.querySelectorAll('.sidebar .category-header');
+        const subcategories = document.querySelectorAll('.sidebar .subcategory-header');
+        const contentArea = document.getElementById('contentArea');
+
+        // Objeto de Conteúdo das Regras (Novo conteúdo do Hospital)
+        const rulesContent = {
+            "funcionamento-geral": `
+                <div class="rule-display">
+                    <h2>Funcionamento Geral do Hospital</h2>
+                    <ul>
+                        <li>O hospital é uma área <strong>neutra e profissional</strong>.</li>
+                        <li>O funcionamento é baseado em <strong>realismo e organização</strong>.</li>
+                        <li>Os atendimentos seguem um sistema de <strong>prioridade</strong> (casos graves primeiro).</li>
+                        <li>É <strong>proibido</strong> usar o hospital como local de fuga, 'safe zone' ou para troll. <span class="jurisdiction ooc">ANTI-RP</span></li>
+                    </ul>
+                </div>
+            `,
+            "regras-funcionarios": `
+                <div class="rule-display">
+                    <h2>Regras para Funcionários (Médicos e Enfermeiros)</h2>
+                    <ul>
+                        <li>É <strong>obrigatório</strong> utilizar o uniforme enquanto estiver de serviço.</li>
+                        <li>Manter uma <strong>postura calma e profissional</strong> em todas as interações.</li>
+                        <li>É <strong>proibido</strong> desrespeitar ou tratar mal os pacientes.</li>
+                        <li>Não recusar atendimento em <strong>emergências</strong>.</li>
+                    </ul>
+                    <h3>Restrições aos Funcionários</h3>
+                    <ul>
+                        <li>É proibido <strong>participar de ações ilegais</strong> enquanto de serviço.</li>
+                        <li>É proibido <strong>transportar criminosos</strong> sem um motivo RP válido (Ex: transferência).</li>
+                        <li>É proibido <strong>guardar itens ilegais</strong> ou armamento de facções.</li>
+                        <li>É proibido <strong>cobrar valores não autorizados</strong> pelo hospital (taxas/subornos).</li>
+                        <li><strong>Proibida</strong> a participação de funcionários em <strong>facções ilegais</strong>. <span class="jurisdiction ooc">BAN</span></li>
+                    </ul>
+                </div>
+            `,
+            "atendimento-medico": `
+                <div class="rule-display">
+                    <h2>Regras de Atendimento Médico e Protocolos</h2>
+                    <ul>
+                        <li><strong>Seguir Protocolos:</strong> Avaliação, diagnóstico, tratamento e alta.</li>
+                        <li>É obrigatório <strong>avaliar todos os pacientes</strong>, inclusive os inconscientes.</li>
+                        <li>É <strong>proibido</strong> liberar paciente sem a realização de um exame ou procedimento RP.</li>
+                        <li>Pacientes devem <strong>respeitar as limitações</strong> e sequelas do seu trauma (Ex: não sair correndo após cirurgia). <span class="jurisdiction ic">IMERSÃO</span></li>
+                    </ul>
+                    <h3>Regras Administrativas</h3>
+                    <ul>
+                        <li><strong>Sigilo Médico:</strong> É obrigatório seguir o sigilo médico sobre informações dos pacientes. <span class="jurisdiction ic">RP</span></li>
+                        <li>Respeitar a <strong>hierarquia</strong> interna do hospital.</li>
+                        <li>Manter a <strong>comunicação clara</strong> e profissional no rádio interno.</li>
+                    </ul>
+                </div>
+            `,
+            "rp-medico": `
+                <div class="rule-display">
+                    <h2>Regras de RP Médico (Imersão)</h2>
+                    <ul>
+                        <li>É necessário <strong>interpretar</strong> os traumas, cirurgias, hemorragias, paradas cardíacas, etc. com o máximo de realismo.</li>
+                        <li>É <strong>proibido</strong> apenas usar comandos (Ex: /curar) sem a interpretação do procedimento (RP). <span class="jurisdiction ooc">ANTI-RP</span></li>
+                        <li>Os procedimentos e diagnósticos devem ser <strong>coerentes</strong> com a condição do paciente.</li>
+                    </ul>
+                    <div class="medical-alert-box">
+                        <p style="margin-bottom: 5px;"><strong>Exemplo de RP Coerente:</strong> Em caso de hemorragia grave, o médico deve interpretar a contenção, transfusão e/ou cirurgia antes de apenas usar o comando de cura.</p>
+                        <p style="margin-bottom: 0;"><strong>Proibição:</strong> É proibido interpretar 'traumas mágicos' ou curas instantâneas para casos graves. O tempo de atendimento deve ser coerente.</p>
+                    </div>
+                </div>
+            `,
+            "emergencia-resgate-equipes": `
+                <div class="rule-display">
+                    <h2>Regras de Emergência e Resgate (SAMU/Polícia)</h2>
+                    <ul>
+                        <li>O <strong>SAMU</strong> (ou equipe de resgate) tem <strong>prioridade total</strong> em cenas de acidente para realizar o resgate.</li>
+                        <li>A <strong>Polícia</strong> deve <strong>liberar a área</strong> para os paramédicos após a cena estar segura.</li>
+                        <li>Atendimento em local de <strong>tiroteio</strong> só deve ocorrer <strong>após a área ser declarada 100% segura</strong> pelas Forças de Segurança.</li>
+                        <li>Os médicos podem <strong>recusar</strong> entrar em uma <strong>zona de risco extremo</strong> (Ex: confronto ativo) para salvar a própria vida. <span class="jurisdiction ic">PRIORIDADE DA VIDA</span></li>
+                    </ul>
+                </div>
+            `,
+            "conduta-pacientes": `
+                <div class="rule-display">
+                    <h2>Regras de Conduta de Pacientes</h2>
+                    <ul>
+                        <li>É <strong>proibido</strong> ameaçar, agredir ou desrespeitar a equipe médica ou outros pacientes. <span class="jurisdiction ooc">ANTI-RP/POWER-GAMING</span></li>
+                        <li>É <strong>proibido</strong> fugir do hospital durante um atendimento <strong>crítico</strong> ou procedimento em andamento.</li>
+                        <li>É <strong>proibido</strong> forçar alta médica sem a liberação do médico (Deve haver um RP de alta).</li>
+                        <li>É <strong>proibido</strong> mentir sobre ferimentos ou o contexto do trauma para obter vantagem. <span class="jurisdiction ooc">ANTI-RP</span></li>
+                        <li>É <strong>proibido</strong> atrapalhar o atendimento de outros pacientes.</li>
+                    </ul>
+                </div>
+            `,
+            "visitas-acompanhantes": `
+                <div class="rule-display">
+                    <h2>Visitas, Acompanhantes e Áreas Restritas</h2>
+                    <ul>
+                        <li>Visitantes e acompanhantes devem manter o <strong>silêncio e o respeito</strong> na área hospitalar.</li>
+                        <li>É <strong>proibido</strong> entrar nas seguintes <strong>Áreas Restritas</strong> sem permissão da equipe: <strong>UTI, Cirurgia, Esterilização, Equipamentos e Setores Internos/Administrativos</strong>.</li>
+                        <li>É <strong>proibido</strong> levar <strong>itens ilegais</strong> (armas, drogas, etc.) a pacientes internados ou nas áreas de visita.</li>
+                        <li>É <strong>proibido</strong> ameaçar a equipe médica.</li>
+                    </ul>
+                </div>
+            `,
+            "regras-policia": `
+                <div class="rule-display">
+                    <h2>Regras com a Polícia</h2>
+                    <ul>
+                        <li>A Polícia deve <strong>respeitar</strong> a equipe e o fluxo de trabalho médico.</li>
+                        <li>O <strong>atendimento médico tem prioridade</strong> sobre o algemamento ou prisão, quando a vida do paciente estiver em risco.</li>
+                        <li>A Polícia <strong>não deve invadir Áreas Restritas</strong> do hospital (Ex: UTI, Cirurgia) sem um motivo RP de extrema urgência.</li>
+                        <li>Os médicos <strong>não podem impedir prisões legais</strong> ou a custódia de um paciente pela autoridade.</li>
+                    </ul>
+                </div>
+            `,
+            "regras-criminosos": `
+                <div class="rule-display">
+                    <h2>Regras com Criminosos</h2>
+                    <ul>
+                        <li>Criminosos feridos devem ser <strong>atendidos normalmente</strong> e sem distinção pela equipe médica.</li>
+                        <li>Funcionários do hospital <strong>não podem agir como cúmplices</strong> de criminosos (Ex: armar, facilitar fugas, mentir para a polícia).</li>
+                        <li>É <strong>proibido esconder</strong> criminoso dentro do hospital (Ex: fingir que está em cirurgia sem RP).</li>
+                        <li>Funcionários <strong>não podem remover algemas</strong> sem a <strong>autorização policial</strong> ou ordem judicial.</li>
+                    </ul>
+                </div>
+            `,
+            "proibicoes-gerais": `
+                <div class="rule-display">
+                    <h2>Proibições no Hospital (Gerais)</h2>
+                    <ul>
+                        <li>Usar o hospital como <strong>'safe zone'</strong> (zona de imunidade de combate). <span class="jurisdiction ooc">ANTI-RP</span></li>
+                        <li><strong>Entrar armado</strong> (visivelmente) nas áreas médicas.</li>
+                        <li><strong>Puxar arma</strong> ou iniciar combate dentro do hospital. <span class="jurisdiction ooc">ANTI-RP</span></li>
+                        <li><strong>Matar pessoas</strong> sem uma justificativa de RP excepcional e validada. <span class="jurisdiction ooc">VALORIZAÇÃO DA VIDA</span></li>
+                        <li>Causar <strong>tumulto ou desordem</strong> generalizada.</li>
+                    </ul>
+                </div>
+            `,
+            "funcionarios-nao-podem": `
+                <div class="rule-display">
+                    <h2>Funcionários Não Podem</h2>
+                    <ul>
+                        <li>Participar de <strong>ações ilegais</strong> enquanto de serviço.</li>
+                        <li><strong>Transportar criminosos</strong> sem motivo RP.</li>
+                        <li><strong>Guardar itens ilegais</strong>.</li>
+                        <li><strong>Cobrar valores não autorizados</strong>.</li>
+                    </ul>
+                </div>
+            `,
+            "punicões-finais": `
+                <div class="rule-display">
+                    <h2>Punições e Medidas Disciplinares</h2>
+                    <p>As punições serão aplicadas pela Gestão/Comando do Hospital em conjunto com a Staff do Servidor, dependendo da gravidade da infração.</p>
+                    <ul>
+                        <li><strong>Advertência</strong> (Verbal ou Escrita).</li>
+                        <li><strong>Suspensão</strong> (Período afastado da função).</li>
+                        <li><strong>Desligamento</strong> da equipe.</li>
+                        <li><strong>Ban de função</strong> (Proibição de retornar ao hospital).</li>
+                        <li><strong>Ban RP</strong> (Banimento do Servidor) em casos extremos (Ex: Cheating, Anti-RP Grave, Uso de Vantagem). <span class="jurisdiction ooc">STAFF</span></li>
+                    </ul>
+                </div>
+            `
+        };
+
+        // Função para alternar a visibilidade das subcategorias (Expandir/Recolher)
+        categories.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling; // ul.category-content
+                const arrow = header.querySelector('.arrow');
+
+                // Fecha todas as outras categorias abertas
+                document.querySelectorAll('.category-content').forEach(c => {
+                    if (c !== content && c.style.display !== 'none') {
+                        c.style.display = 'none';
+                        c.previousElementSibling.classList.remove('active');
+                        c.previousElementSibling.querySelector('.arrow').style.transform = 'rotate(0deg)';
+                        
+                        // Garante que as subcategorias ativas sejam desativadas ao fechar a categoria principal
+                        c.querySelectorAll('.subcategory-header').forEach(subH => subH.classList.remove('active'));
+                    }
+                });
+
+                // Alterna a visibilidade da categoria clicada
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                    header.classList.remove('active');
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.display = 'block';
+                    header.classList.add('active');
+                    arrow.style.transform = 'rotate(90deg)';
+                }
+            });
+        });
+
+        // Função para carregar o conteúdo da regra na área principal
+        subcategories.forEach(header => {
+            header.addEventListener('click', () => {
+                // Remove a classe 'active' de todas as subcategorias
+                document.querySelectorAll('.subcategory-header').forEach(subH => subH.classList.remove('active'));
+                
+                // Adiciona a classe 'active' à subcategoria clicada
+                header.classList.add('active');
+
+                // Garante que a categoria pai fique ativa ao selecionar uma subcategoria
+                const parentCategoryHeader = header.closest('.category-item').querySelector('.category-header');
+                document.querySelectorAll('.category-header').forEach(catH => catH.classList.remove('active'));
+                parentCategoryHeader.classList.add('active');
+                parentCategoryHeader.querySelector('.arrow').style.transform = 'rotate(90deg)';
+
+
+                const subcategoryKey = header.dataset.subcategory;
+                if (rulesContent[subcategoryKey]) {
+                    contentArea.innerHTML = rulesContent[subcategoryKey];
+                    contentArea.scrollTop = 0;
+                } else {
+                    contentArea.innerHTML = `<div class="rule-display"><h2>Conteúdo não encontrado</h2><p>Por favor, selecione outra regra.</p></div>`;
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
